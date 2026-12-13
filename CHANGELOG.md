@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+* Stop installing bash from Homebrew on macOS
+    The scripts now run on the bash 3.2 that macOS ships.
+    Homebrew has no bash bottle for Intel Macs, so the install compiled bash from source, which took 10 minutes or more and failed whenever ftp.gnu.org was unreachable.
+
 ## [2.0.1] - 2026-11-02
 
 * Update Swatinem/rust-cache to 2.9.3

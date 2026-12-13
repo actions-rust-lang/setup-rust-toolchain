@@ -106,13 +106,6 @@ outputs:
 runs:
   using: composite
   steps:
-    # The later code uses "newer" bash features, which are not available in the ancient bash 3 (from 2014) of macOS
-    - name: Unbork mac
-      if: runner.os == 'macOS'
-      run: |
-        brew install bash
-      shell: bash
-
     - id: flags
       env:
         _srt_targets: ${{inputs.target}}
@@ -131,31 +124,31 @@ runs:
         _srt_CARGO_BUILD_WARNINGS: ${{inputs.build-warnings}}
       shell: bash
       run: |
-        if [[ ! -v CARGO_INCREMENTAL ]]; then
+        if [[ -z ${CARGO_INCREMENTAL+set} ]]; then
           echo "CARGO_INCREMENTAL=0" >> $GITHUB_ENV
         fi
-        if [[ ! -v CARGO_PROFILE_DEV_DEBUG ]]; then
+        if [[ -z ${CARGO_PROFILE_DEV_DEBUG+set} ]]; then
           echo "CARGO_PROFILE_DEV_DEBUG=0" >> $GITHUB_ENV
         fi
-        if [[ ! -v CARGO_TERM_COLOR ]]; then
+        if [[ -z ${CARGO_TERM_COLOR+set} ]]; then
           echo "CARGO_TERM_COLOR=always" >> $GITHUB_ENV
         fi
-        if [[ ! -v RUST_BACKTRACE ]]; then
+        if [[ -z ${RUST_BACKTRACE+set} ]]; then
           echo "RUST_BACKTRACE=short" >> $GITHUB_ENV
         fi
-        if [[ ( ! -v RUSTFLAGS ) && $_srt_NEW_RUSTFLAGS != "" ]]; then
+        if [[ -z ${RUSTFLAGS+set} && $_srt_NEW_RUSTFLAGS != "" ]]; then
           echo "RUSTFLAGS=$_srt_NEW_RUSTFLAGS" >> $GITHUB_ENV
         fi
-        if [[ ( ! -v CARGO_BUILD_WARNINGS ) && $_srt_CARGO_BUILD_WARNINGS != "" ]]; then
+        if [[ -z ${CARGO_BUILD_WARNINGS+set} && $_srt_CARGO_BUILD_WARNINGS != "" ]]; then
           echo "CARGO_BUILD_WARNINGS=$_srt_CARGO_BUILD_WARNINGS" >> $GITHUB_ENV
         fi
         # Enable faster sparse index on nightly
         # The value is ignored on stable and causes no problems
         # https://internals.rust-lang.org/t/call-for-testing-cargo-sparse-registry/16862
-        if [[ ! -v CARGO_UNSTABLE_SPARSE_REGISTRY ]]; then
+        if [[ -z ${CARGO_UNSTABLE_SPARSE_REGISTRY+set} ]]; then
           echo "CARGO_UNSTABLE_SPARSE_REGISTRY=true" >> $GITHUB_ENV
         fi
-        if [[ ! -v CARGO_REGISTRIES_CRATES_IO_PROTOCOL ]]; then
+        if [[ -z ${CARGO_REGISTRIES_CRATES_IO_PROTOCOL+set} ]]; then
           echo "CARGO_REGISTRIES_CRATES_IO_PROTOCOL=sparse" >> $GITHUB_ENV
         fi
 
