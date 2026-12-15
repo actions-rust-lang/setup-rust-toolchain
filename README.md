@@ -87,7 +87,7 @@ Afterward, the `components` and `target` specified via inputs are installed in a
 The action works best on the GitHub-hosted runners, but can work on self-hosted ones too, provided the necessary dependencies are available.
 PRs to add support for more environments are welcome.
 
-- bash 5
+- bash 3+
 - rustup or curl
 - using other node actions
 

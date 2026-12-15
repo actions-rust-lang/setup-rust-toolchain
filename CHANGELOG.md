@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.0.2] - 2026-12-16
+
 * Stop installing bash from Homebrew on macOS
     The scripts now run on the bash 3.2 that macOS ships.
     Homebrew has no bash bottle for Intel Macs, so the install compiled bash from source, which took 10 minutes or more and failed whenever ftp.gnu.org was unreachable.
