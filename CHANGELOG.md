@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+* Add new parameter `cache-prefix-key` that is propagated to `Swatinem/rust-cache` as `prefix-key`
+
 ## [2.0.2] - 2026-12-16
 
 * Stop installing bash from Homebrew on macOS

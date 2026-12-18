@@ -42,6 +42,10 @@ inputs:
   cache-key:
     description: "An additional cache key that is added alongside the automatic `job`-based cache key and can be used to further differentiate jobs."
     required: false
+  cache-prefix-key:
+    description: "The prefix cache key, this can be changed to start a new cache manually."
+    required: false
+    default: "v0-rust"
   cache-shared-key:
     description: "A cache key that is used instead of the automatic `job`-based key, and is stable over multiple jobs."
     required: false
@@ -265,4 +269,5 @@ runs:
         cache-targets: ${{inputs.cache-targets}}
         save-if: ${{inputs.cache-save-if}}
         key: ${{inputs.cache-key}}
+        prefix-key: ${{inputs.cache-prefix-key}}
         shared-key: ${{inputs.cache-shared-key}}
